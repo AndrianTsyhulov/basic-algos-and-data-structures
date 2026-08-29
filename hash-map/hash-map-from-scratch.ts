@@ -33,12 +33,11 @@ class CustomHashMap {
         return fraction 
     }
 
-    _storeKeyByIndex(index:number, key: any){
-        
-        this.storage[index] = key
+    _storeKeyValueByIndex(index:number, key: any, value: any){
+        this.storage[index] = [key, value]
     }
     
-    _registerKey(key: string) {
+    _registerKeyValue(key: string, value: any) {
         //call hash function -> integer (hash code)
         const givenHashCode = this._assignHash(key)        
         console.log(givenHashCode, '<givenHashCode')
@@ -49,7 +48,7 @@ class CustomHashMap {
         console.log(indexToStoreKey, '<indexToStoreKey')
         
         // store key by calculated index
-        this._storeKeyByIndex(indexToStoreKey, key)
+        this._storeKeyValueByIndex(indexToStoreKey, key, value)
     }
 
     // _serchByKey
@@ -57,14 +56,14 @@ class CustomHashMap {
 
 const usableHashMapInstance = new CustomHashMap()
 
-usableHashMapInstance._registerKey('First Key')
-usableHashMapInstance._registerKey('Second Key')
-usableHashMapInstance._registerKey('Third Key')
-usableHashMapInstance._registerKey('Fourth Key')
-usableHashMapInstance._registerKey('First Key')
-usableHashMapInstance._registerKey('Sixth Key')
-usableHashMapInstance._registerKey('First Key')
-usableHashMapInstance._registerKey('Nineth Key')
-usableHashMapInstance._registerKey('Tenth Key')
+usableHashMapInstance._registerKeyValue('First Key', 232323)
+usableHashMapInstance._registerKeyValue('Second Key', 'dffd')
+usableHashMapInstance._registerKeyValue('Third Key', 'Sea otter')
+usableHashMapInstance._registerKeyValue('Fourth Key', 'Fail')
+usableHashMapInstance._registerKeyValue('First Key', { user: 'Mico', age:23})
+usableHashMapInstance._registerKeyValue('Sixth Key', 19)
+usableHashMapInstance._registerKeyValue('First Key', 'eruyg7w4')
+usableHashMapInstance._registerKeyValue('Nineth Key', [982, 3, 45, 6565, 45])
+usableHashMapInstance._registerKeyValue('Tenth Key', (function(){ return 'Bouring func result' })())
 
 usableHashMapInstance._printStorage()
