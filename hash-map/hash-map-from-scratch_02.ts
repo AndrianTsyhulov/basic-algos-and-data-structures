@@ -8,7 +8,7 @@ class MyHashMap {
     
     constructor(){
         this.hashTable = []
-        this.hashTable.length = 2
+        this.hashTable.length = 5
     }
 
     getHashCodeOfKey(key: string): number{
@@ -35,28 +35,32 @@ class MyHashMap {
 
     setValueByKey(key: string, value: any): void{
         const hashCode = this.getHashCodeOfKey(key)
-        const index = this.getIndexByHashCode(hashCode)
-        const existingHashMapRecord = this.hashTable[index]
+        const { index, item } = this.getHashTableItemWithIndex(key, hashCode)
+        
+        if(!!item && item?.[0] !== hashCode){
+            console.error('collision happening, attempt to override value by index - ' + index, this.hashTable[index])    
 
-        if(!!existingHashMapRecord && existingHashMapRecord?.[0] !== hashCode){
-            console.error('collision happening, attempt to override value by index' + index, this.hashTable[index])
-            // return
-        } else if (!!existingHashMapRecord && existingHashMapRecord?.[0] === hashCode){
-            console.log('The same value entered');
             return
         }
+        else if(!!item && item?.[0] === hashCode){
+            console.log('The same value entered');
 
+            return
+        } 
+        else {            
+            this.hashTable[index] = [hashCode, key, value]
 
-        this.hashTable[index] = [hashCode, key, value]
-        console.log(key, '- set to index', index, 'by hash code - ', hashCode)
-
+            console.log(key, '- set to index', index, 'by hash code - ', hashCode)    
+        }
     }
 
-    getHashTableItemWithIndex(key: string): { item: hashTableType, index: number} {
-        const hashCode = this.getHashCodeOfKey(key)
+    getHashTableItemWithIndex(key: string, hashCode?: number): { item: hashTableType, index: number} {
+        if(!hashCode){
+            hashCode = this.getHashCodeOfKey(key)
+        }
+
         const index = this.getIndexByHashCode(hashCode)
 
-        
         return { index, item: this.hashTable[index]}
     }
 
